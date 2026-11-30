@@ -603,6 +603,8 @@ public class KeyboardService extends InputMethodService implements
                     setEmojiViewVisible(true);
                     break;
                 case KEYCODE_SETTINGS:
+                    switchLanguage();
+                    break;
                 case KEYCODE_ALIGNMENT:
                     break;
                 default:
@@ -755,6 +757,12 @@ public class KeyboardService extends InputMethodService implements
     private void updateOnNum() {
         currentLayout = PrefData.VAL_LAYOUT_NUMBER;
         updateLayoutText();
+    }
+
+    private void switchLanguage() {
+        commitComposing(getCurrentInputConnection());
+        int languageCount = getResources().getStringArray(R.array.layout_language_code).length;
+        PrefData.setIntPrefs(this, PrefData.KEY_KEYBOARD_LAYOUT_I, (currentLanguageLayout + 1) % languageCount);
     }
 
     private void updateOnShift() {
